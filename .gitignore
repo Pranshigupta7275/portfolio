@@ -3,3 +3,7 @@ node_modules/
 *.log
 dist/
 .DS_Store
+# Local test artifacts (may contain credentials)
+cookies.txt
+login*.json
+body.json
