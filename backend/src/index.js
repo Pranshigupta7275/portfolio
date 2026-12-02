@@ -2,9 +2,13 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import mongoose from "mongoose";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+await mongoose.connect(process.env.MONGODB_URI);
+console.log("MongoDB connected");
 
 // Middleware runs on every request, in the order listed.
 app.use(helmet());                                  // secure HTTP headers
