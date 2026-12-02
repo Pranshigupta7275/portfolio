@@ -1,9 +1,8 @@
 import * as yup from "yup";
 
-// Empty or missing is allowed (the field is optional).
-// Otherwise the value must parse as a URL with the http: or https: protocol.
-const isOptionalHttpUrl = (value) => {
+const isOptionalHttpUrl = (value: unknown): boolean => {
   if (value === undefined || value === null || value === "") return true;
+  if (typeof value !== "string") return false;
   try {
     const url = new URL(value);
     return url.protocol === "http:" || url.protocol === "https:";
@@ -17,7 +16,6 @@ const urlField = yup
   .trim()
   .test("http-url", "Must be a valid http or https URL", isOptionalHttpUrl);
 
-// Shared field rules. No defaults here, so update can use them safely.
 const fields = {
   title: yup
     .string()
@@ -46,7 +44,6 @@ const fields = {
   order: yup.number().integer("Order must be a whole number"),
 };
 
-// Create: title and description are required; optional fields get defaults.
 export const createProjectSchema = yup.object({
   ...fields,
   techStack: fields.techStack.default([]),
@@ -57,5 +54,7 @@ export const createProjectSchema = yup.object({
   order: fields.order.default(0),
 });
 
-// Update: every field optional, and no defaults, so missing fields stay unchanged.
 export const updateProjectSchema = yup.object(fields).partial();
+
+export type CreateProjectInput = yup.InferType<typeof createProjectSchema>;
+export type UpdateProjectInput = yup.InferType<typeof updateProjectSchema>;
