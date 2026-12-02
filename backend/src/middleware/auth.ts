@@ -1,8 +1,9 @@
+import type { Request, Response, NextFunction } from "express";
 import { ApiError } from "../utils/ApiError.js";
 import { verifyAccessToken } from "../utils/tokens.js";
 import User from "../models/User.js";
 
-export async function requireAuth(req, res, next) {
+export const requireAuth = async (req: Request, _res: Response, next: NextFunction) => {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
     throw new ApiError(401, "No token provided");
@@ -16,11 +17,11 @@ export async function requireAuth(req, res, next) {
     throw new ApiError(401, "Invalid or expired token");
   }
 
-  const user = await User.findById(payload.id);
+  const user = await User.findById(payload.sub);
   if (!user) {
     throw new ApiError(401, "User not found");
   }
 
-  req.user = { id: user._id, name: user.name, email: user.email, role: user.role };
+  req.user = { id: String(user._id), name: user.name, email: user.email, role: user.role };
   next();
-}
+};
