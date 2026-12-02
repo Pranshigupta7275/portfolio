@@ -1,10 +1,10 @@
-import express from "express";
-import { login, refresh, logout, me } from "../controllers/auth.controller.js";
+﻿import { Router } from "express";
 import { validate } from "../middleware/validate.js";
-import { loginSchema } from "../validators/auth.validator.js";
 import { requireAuth } from "../middleware/auth.js";
+import { loginSchema } from "../validators/auth.validator.js";
+import { login, refresh, logout, me } from "../controllers/auth.controller.js";
 
-const router = express.Router();
+const router = Router();
 
 router.post("/login", validate(loginSchema), login);
 router.post("/refresh", refresh);
