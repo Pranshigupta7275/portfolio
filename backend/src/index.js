@@ -16,6 +16,10 @@ app.get("/api/health", (req, res) => {
   res.json({ success: true, data: { status: "ok" } });
 });
 
+app.get("/api/ping", (req, res) => {
+  res.json({ success: true, data: { pong: true } });
+});
+
 // Runs only if no route above matched
 app.use((req, res) => {
   res.status(404).json({ success: false, message: "Route not found" });
