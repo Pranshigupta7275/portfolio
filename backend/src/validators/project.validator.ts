@@ -1,21 +1,21 @@
-import * as yup from "yup";
+﻿import * as yup from "yup";
 
-const isOptionalHttpUrl = (value: unknown): boolean => {
+function isOptionalHttpUrl(value: string | undefined): boolean {
   if (value === undefined || value === null || value === "") return true;
-  if (typeof value !== "string") return false;
   try {
     const url = new URL(value);
     return url.protocol === "http:" || url.protocol === "https:";
   } catch {
     return false;
   }
-};
+}
 
 const urlField = yup
   .string()
   .trim()
   .test("http-url", "Must be a valid http or https URL", isOptionalHttpUrl);
 
+// Shared rules. No defaults here, so the update schema never resets a field.
 const fields = {
   title: yup
     .string()
@@ -32,6 +32,7 @@ const fields = {
     .of(
       yup
         .string()
+        .defined("Tech stack items cannot be empty")
         .trim()
         .min(1, "Tech stack items cannot be empty")
         .max(40, "Each tech stack item must be at most 40 characters")
@@ -44,6 +45,7 @@ const fields = {
   order: yup.number().integer("Order must be a whole number"),
 };
 
+// Create: title and description are required. Optional fields get defaults.
 export const createProjectSchema = yup.object({
   ...fields,
   techStack: fields.techStack.default([]),
@@ -54,6 +56,7 @@ export const createProjectSchema = yup.object({
   order: fields.order.default(0),
 });
 
+// Update: every field optional, and no defaults.
 export const updateProjectSchema = yup.object(fields).partial();
 
 export type CreateProjectInput = yup.InferType<typeof createProjectSchema>;

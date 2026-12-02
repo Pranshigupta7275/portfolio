@@ -19,9 +19,6 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     const field = Object.keys((err as { keyValue?: Record<string, unknown> }).keyValue ?? {})[0];
     return res.status(409).json({ success: false, message: `${field} already exists` });
   }
-  if (typeof err === "object" && err !== null && (err as { type?: string }).type === "entity.parse.failed") {
-  return res.status(400).json({ success: false, message: "Request body is not valid JSON" });
-}
 
   console.error(err);
   return res.status(500).json({ success: false, message: "Internal server error" });

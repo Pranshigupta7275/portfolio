@@ -5,7 +5,9 @@ import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/auth.routes.js";
+
 import { errorHandler, notFoundHandler } from "./middleware/error.js";
+import projectRoutes from "./routes/project.routes.js";
 
 const app = express();
 
@@ -23,6 +25,7 @@ app.get("/api/ping", (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/projects", projectRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
