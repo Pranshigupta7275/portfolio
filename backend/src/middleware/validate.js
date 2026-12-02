@@ -1,20 +1,21 @@
+import { ValidationError } from "yup";
+import { ApiError } from "../utils/ApiError.js";
+
 export function validate(schema) {
   return async (req, res, next) => {
+    let validated;
     try {
-      await schema.validate(
-        { body: req.body, query: req.query, params: req.params },
-        { abortEarly: false, stripUnknown: true }
-      );
-      next();
+      validated = await schema.validate(req.body, {
+        abortEarly: false,
+        stripUnknown: true,
+      });
     } catch (err) {
-      if (err.name === "ValidationError") {
-        const errors = err.inner.reduce((acc, e) => {
-          acc[e.path] = e.message;
-          return acc;
-        }, {});
-        return res.status(422).json({ success: false, message: "Validation failed", errors });
+      if (err instanceof ValidationError) {
+        return next(new ApiError(422, err.errors.join(", ") || "Invalid input"));
       }
-      next(err);
+      return next(err);
     }
+    req.body = validated;
+    next();
   };
 }
