@@ -4,20 +4,22 @@ import { ValidationError } from "yup";
 import { ApiError } from "../utils/ApiError.js";
 
 export const validate = (schema: AnySchema) => {
-  return async (req: Request, _res: Response, next: NextFunction) => {
+  return async (req: Request, _res: Response, next: NextFunction): Promise<void> => {
+    let validated: unknown;
     try {
-      const validated = await schema.validate(req.body, {
+      validated = await schema.validate(req.body, {
         abortEarly: false,
         stripUnknown: true,
       });
-      req.body = validated;
-      next();
     } catch (err: unknown) {
       if (err instanceof ValidationError) {
-        const message = err.errors.join(", ") || "Invalid input";
-        return next(new ApiError(422, message));
+        next(new ApiError(422, err.errors.join(", ") || "Invalid input"));
+        return;
       }
-      return next(err);
+      next(err);
+      return;
     }
+    req.body = validated;
+    next();
   };
 };

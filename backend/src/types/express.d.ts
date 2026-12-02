@@ -1,10 +1,14 @@
-import type { Request } from "express";
-import type { TokenSubject } from "../utils/tokens.js";
+﻿export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+}
 
 declare global {
   namespace Express {
     interface Request {
-      user?: TokenSubject;
+      user?: AuthUser;
     }
   }
 }

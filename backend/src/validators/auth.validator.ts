@@ -1,10 +1,8 @@
-import * as yup from "yup";
+﻿import * as yup from "yup";
 
 export const loginSchema = yup.object({
-  body: yup.object({
-    email: yup.string().email("Invalid email").required("Email is required"),
-    password: yup.string().min(8, "Password must be at least 8 characters").required("Password is required"),
-  }),
+  email: yup.string().trim().email("Invalid email").required("Email is required"),
+  password: yup.string().required("Password is required"),
 });
 
 export type LoginInput = yup.InferType<typeof loginSchema>;
