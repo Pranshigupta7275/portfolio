@@ -34,7 +34,7 @@ export async function login(
 
   const user = await User.findOne({ email }).select("+password +refreshTokenHash");
   if (!user || !(await user.comparePassword(password))) {
-    throw new ApiError(401, "Invalid credentials");
+    throw new ApiError(401, "Invalid email or password");
   }
 
   const tokenUser = { id: String(user._id), role: user.role };
