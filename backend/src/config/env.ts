@@ -18,4 +18,6 @@ export const env = {
   MONGODB_URI: required("MONGODB_URI"),
   JWT_ACCESS_SECRET: required("JWT_ACCESS_SECRET"),
   JWT_REFRESH_SECRET: required("JWT_REFRESH_SECRET"),
+  RESEND_API_KEY: process.env.RESEND_API_KEY,
+  CONTACT_TO_EMAIL: process.env.CONTACT_TO_EMAIL,
 };
