@@ -10,6 +10,7 @@ import { errorHandler, notFoundHandler } from "./middleware/error.js";
 import projectRoutes from "./routes/project.routes.js";
 import profileRoutes from "./routes/profile.routes.js";
 import skillRoutes from "./routes/skill.routes.js";
+import experienceRoutes from "./routes/experience.routes.js";
 
 
 const app = express();
@@ -31,6 +32,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/skills", skillRoutes);
+app.use("/api/experience", experienceRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
