@@ -1,0 +1,12 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-wave-900 font-sans text-wave-300 antialiased;
+  }
+  h1, h2, h3 {
+    @apply text-wave-100;
+  }
+}
