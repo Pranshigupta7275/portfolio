@@ -7,7 +7,7 @@ export default function ProjectCard({ project }) {
       initial={reduce ? false : { opacity: 0, y: 12 }}
       animate={reduce ? {} : { opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="bg-wave-800 border border-wave-700 rounded p-4"
+      className="bg-wave-800 border border-wave-700 hover:border-wave-500 rounded-2xl p-6"
     >
       <h3 className="text-wave-100 text-lg font-semibold">{project.title}</h3>
       <p className="text-wave-300 mt-1">{project.description}</p>
