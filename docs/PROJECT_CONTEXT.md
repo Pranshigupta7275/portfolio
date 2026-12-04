@@ -63,18 +63,40 @@ portfolio/
 - Login errors use one generic message for unknown email and wrong password.
 
 ## 9. Current progress
-- [x] Project structure created (`backend/`, `docs/`)
-- [x] Git repository initialized with personal account identity
-- [x] Express server running with Helmet, CORS, JSON parsing
-- [x] `GET /api/health` returns `{ success: true, data: { status: "ok" } }`
-- [x] 404 handler for unknown routes
-- [ ] `GET /api/ping` (exercise)
-- [ ] First commit pushed to personal GitHub
-- [ ] MongoDB connection
-- [ ] Models
-- [ ] Auth
-- [ ] Projects, Profile, Skills, Experience, Contact APIs
-- [ ] Frontend (not started)
+
+### Backend: features complete
+- [x] Project structure, Git repo, personal GitHub remote
+- [x] Express server, Helmet, CORS (origin from CLIENT_URL), JSON limit
+- [x] GET /api/health, GET /api/ping, 404 handler
+- [x] MongoDB Atlas connection, typed env validation at startup
+- [x] Auth: login, refresh with rotation, logout, /me, requireAuth
+- [x] Projects API (public read, admin CRUD)
+- [x] Profile API (public read, admin PUT upsert)
+- [x] Skills API (public read, admin CRUD, unique per name and category)
+- [x] Experience API (public read, admin CRUD, endDate not before startDate)
+- [x] Contact API (public submit, rate limited, admin list and mark read, optional email)
+- [x] Seed script creates admin account from .env
+- [x] TypeScript strict throughout; npm run typecheck passes
+- [x] Pushed to GitHub (latest: 996432f)
+
+### Backend: remaining
+- [ ] Replace placeholder profile text with real details
+- [ ] Decide demo content vs. empty launch; seed option if demo
+- [ ] Automated integration tests (Phase 3; manual checks only so far)
+- [ ] Contact messages: no delete route in API (remove via database)
+- [ ] Deployment configuration (production env, hosting, cookie domain)
+
+### Frontend: not started
+- [ ] Vite + React + TypeScript setup
+- [ ] Tailwind with wave palette
+- [ ] Redux Toolkit, RTK Query with 401 refresh flow
+- [ ] React Router with the route map
+- [ ] Public pages, admin area, auth flow
+
+### Release
+- [ ] Lighthouse 90+ on Home and Projects
+- [ ] Deployed with HTTPS and working cookies
+- [ ] README with live URLs, v1.0.0 tag
 
 ## 10. Completed and pending features
 Completed: server foundation, health check, 404 handling.
