@@ -1,8 +1,9 @@
 ﻿export default function Footer() {
-  const year = new Date().getFullYear()
   return (
-    <footer>
-      <p>&copy; {year} Your Name</p>
+    <footer className="border-t border-wave-700">
+      <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-wave-400 sm:px-6">
+        © {new Date().getFullYear()} Your Name
+      </div>
     </footer>
   )
 }
