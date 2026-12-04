@@ -5,21 +5,22 @@ export default {
     extend: {
       colors: {
         wave: {
-          100: "#f0f4f8",
-          300: "#a8b8cc",
-          400: "#7a9ab8",
-          500: "#4a7aa0",
-          600: "#3a6a90",
-          700: "#2a5a80",
-          800: "#1a4a70",
-          900: "#0a2a4a",
+          900: "#2B140B",
+          800: "#4A2314",
+          700: "#6B3324",
+          600: "#9A5A33",
+          500: "#B9864F",
+          400: "#CFA474",
+          300: "#E0BE98",
+          200: "#F0D5BA",
+          100: "#FBF1E7",
         },
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
-        display: ["Sora", "sans-serif"],
+        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ["Sora", "Inter", "sans-serif"],
       },
     },
   },
   plugins: [],
-}
+};
