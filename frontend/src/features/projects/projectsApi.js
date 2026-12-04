@@ -13,7 +13,13 @@ export const projectsApi = api.injectEndpoints({
             ]
           : [{ type: 'Project', id: 'LIST' }],
     }),
+    getProjectBySlug: builder.query({
+      query: (slug) => `/projects/${slug}`,
+      transformResponse: (response) => response.data,
+      providesTags: (result) =>
+        result ? [{ type: 'Project', id: result._id }] : [],
+    }),
   }),
 })
 
-export const { useGetProjectsQuery } = projectsApi
+export const { useGetProjectsQuery, useGetProjectBySlugQuery } = projectsApi
