@@ -42,5 +42,6 @@ export const api = createApi({
 
     return result
   },
+  tagTypes: ['Project', 'Profile', 'Skill', 'Experience', 'Message'],
   endpoints: () => ({}),
 })
