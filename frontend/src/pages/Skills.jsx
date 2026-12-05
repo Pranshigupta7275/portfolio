@@ -9,7 +9,7 @@ export default function Skills() {
   const reduce = useReducedMotion()
 
   useEffect(() => {
-    document.title = 'Skills | Your Name'
+    document.title = 'Skills | Pranshi Gupta'
   }, [])
 
   if (isLoading) return <StatusView state="loading" />

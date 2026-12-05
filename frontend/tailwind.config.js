@@ -5,15 +5,15 @@ export default {
     extend: {
       colors: {
         wave: {
-          900: "#2B140B",
-          800: "#4A2314",
-          700: "#6B3324",
-          600: "#9A5A33",
-          500: "#B9864F",
-          400: "#CFA474",
-          300: "#E0BE98",
-          200: "#F0D5BA",
-          100: "#FBF1E7",
+          100: "rgb(var(--wave-100) / <alpha-value>)",
+          200: "rgb(var(--wave-200) / <alpha-value>)",
+          300: "rgb(var(--wave-300) / <alpha-value>)",
+          400: "rgb(var(--wave-400) / <alpha-value>)",
+          500: "rgb(var(--wave-500) / <alpha-value>)",
+          600: "rgb(var(--wave-600) / <alpha-value>)",
+          700: "rgb(var(--wave-700) / <alpha-value>)",
+          800: "rgb(var(--wave-800) / <alpha-value>)",
+          900: "rgb(var(--wave-900) / <alpha-value>)",
         },
       },
       fontFamily: {

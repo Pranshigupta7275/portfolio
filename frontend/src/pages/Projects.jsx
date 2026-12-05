@@ -7,7 +7,7 @@ export default function Projects() {
   const { data: projects, isLoading, isError, refetch } = useGetProjectsQuery()
 
   useEffect(() => {
-    document.title = 'Projects | Your Name'
+    document.title = 'Projects | Pranshi Gupta'
   }, [])
 
   if (isLoading) return <StatusView state="loading" />

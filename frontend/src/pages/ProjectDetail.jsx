@@ -12,7 +12,7 @@ export default function ProjectDetail() {
   const reduce = useReducedMotion()
 
   useEffect(() => {
-    document.title = project ? `${project.title} | Your Name` : 'Project | Your Name'
+    document.title = project ? `${project.title} | Pranshi Gupta` : 'Project | Pranshi Gupta'
   }, [project])
 
   if (isLoading) return <StatusView state="loading" />

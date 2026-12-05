@@ -16,10 +16,10 @@ export default function Home() {
   const profileNotFound = profileError && profileErr?.status === 404
 
   useEffect(() => {
-    document.title = 'Your Name | Portfolio'
+    document.title = 'Pranshi Gupta | Portfolio'
   }, [])
 
-  const name = profile?.name || 'Your Name'
+  const name = profile?.name || 'Pranshi Gupta'
   const headline = profile?.headline || 'Building clean, accessible web experiences.'
 
   const featured = (projects || []).filter((p) => p.featured).slice(0, 3)

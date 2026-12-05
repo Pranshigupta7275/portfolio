@@ -9,7 +9,7 @@ export default function About() {
   const reduce = useReducedMotion()
 
   useEffect(() => {
-    document.title = profile?.name ? `About | ${profile.name}` : 'About | Your Name'
+    document.title = profile?.name ? `About | ${profile.name}` : 'About | Pranshi Gupta'
   }, [profile])
 
   if (isLoading) return <StatusView state="loading" />

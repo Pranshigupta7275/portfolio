@@ -2,6 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Light theme (default): cream, blush, mauve, and taupe. */
+:root,
+[data-theme="light"] {
+  --wave-900: 251 235 218;
+  --wave-800: 248 190 215;
+  --wave-700: 146 116 91;
+  --wave-600: 192 146 173;
+  --wave-500: 192 146 173;
+  --wave-400: 110 90 67;
+  --wave-300: 61 43 32;
+  --wave-200: 74 54 40;
+  --wave-100: 61 43 32;
+  --error: 168 50 43;
+  color-scheme: light;
+}
+
+/* Dark theme: espresso. */
+[data-theme="dark"] {
+  --wave-900: 43 20 11;
+  --wave-800: 74 35 20;
+  --wave-700: 107 51 36;
+  --wave-600: 154 90 51;
+  --wave-500: 185 134 79;
+  --wave-400: 207 164 116;
+  --wave-300: 224 190 152;
+  --wave-200: 240 213 186;
+  --wave-100: 251 241 231;
+  --error: 217 83 79;
+  color-scheme: dark;
+}
+
 @layer base {
   body {
     @apply bg-wave-900 font-sans text-wave-300 antialiased;

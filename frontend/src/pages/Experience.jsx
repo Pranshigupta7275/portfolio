@@ -9,7 +9,7 @@ export default function Experience() {
   const reduce = useReducedMotion()
 
   useEffect(() => {
-    document.title = 'Experience | Your Name'
+    document.title = 'Experience | Pranshi Gupta'
   }, [])
 
   if (isLoading) return <StatusView state="loading" />

@@ -23,7 +23,7 @@ export default function Contact() {
   })
 
   useEffect(() => {
-    document.title = 'Contact | Your Name'
+    document.title = 'Contact | Pranshi Gupta'
   }, [])
 
   async function onSubmit(values) {

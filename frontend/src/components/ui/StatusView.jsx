@@ -10,7 +10,7 @@
           <button
             type="button"
             onClick={onRetry}
-            className="mt-2 rounded bg-wave-500 text-wave-900 px-3 py-1"
+            className="mt-2 rounded bg-wave-500 text-wave-100 px-3 py-1"
           >
             Retry
           </button>
