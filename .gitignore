@@ -1,5 +1,4 @@
 node_modules/
-.env
 *.log
 dist/
 .DS_Store
@@ -8,3 +7,4 @@ cookies.txt
 login*.json
 body.json
 package-lock.json
+config.bat
