@@ -269,7 +269,7 @@ Rules:
 - One h1 per page. Headings follow order.
 - Landmarks: header (navigation), nav, main, footer.
 - Skip link: add a "Skip to content" link as the first focusable element, visible on focus.
-- Page titles: each page sets a unique document title through the page, for example "Projects | Your Name".
+- Page titles: each page sets a unique document title through the page, for example "Projects | Pranshi Gupta".
 
 ### 8.2 Keyboard
 
