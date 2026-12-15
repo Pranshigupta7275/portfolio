@@ -18,7 +18,7 @@ export const authApi = api.injectEndpoints({
               accessToken: data.accessToken,
             })
           )
-        } catch (e) {
+        } catch {
           // ignore; caller handles error
         }
       },

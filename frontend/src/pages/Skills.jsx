@@ -1,7 +1,6 @@
 ﻿import { useEffect } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useGetSkillsQuery } from '../features/skills/skillsApi.js'
-import SectionHeading from '../components/ui/SectionHeading.jsx'
 import StatusView from '../components/ui/StatusView.jsx'
 
 export default function Skills() {

@@ -1,5 +1,5 @@
 ﻿import { useState, useEffect, useRef } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import ThemeToggle from '../ui/ThemeToggle.jsx'
 
@@ -21,12 +21,6 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const buttonRef = useRef(null)
   const user = useSelector((s) => s.auth.user)
-  const location = useLocation()
-
-  // Close the menu after navigation.
-  useEffect(() => {
-    setOpen(false)
-  }, [location.pathname])
 
   // Escape closes the menu and returns focus to the toggle button.
   useEffect(() => {
@@ -86,13 +80,36 @@ export default function Navbar() {
         <ul id="mobile-menu" className="border-t border-wave-700 bg-wave-900 md:hidden">
           {links.map((l) => (
             <li key={l.to}>
-              <NavLink to={l.to} end className="block px-6 py-3 text-wave-300 hover:bg-wave-800">
+              <NavLink
+                to={l.to}
+                end
+                onClick={() => setOpen(false)}
+                className="block px-6 py-3 text-wave-300 hover:bg-wave-800"
+              >
                 {l.label}
               </NavLink>
             </li>
           ))}
           <li>
-            <div className="block px-6 py-3 hover:bg-wave-800">{accountLink}</div>
+            <div className="block px-6 py-3 hover:bg-wave-800">
+              {user ? (
+                <Link
+                  to="/admin"
+                  onClick={() => setOpen(false)}
+                  className={linkClass({ isActive: false })}
+                >
+                  Admin
+                </Link>
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={() => setOpen(false)}
+                  className={linkClass({ isActive: false })}
+                >
+                  Login
+                </Link>
+              )}
+            </div>
           </li>
           <li>
             <div className="block px-6 py-3 hover:bg-wave-800">

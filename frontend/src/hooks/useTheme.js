@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+﻿import { useState, useEffect } from 'react'
 import { applyTheme } from '../theme/applyTheme.js'
 
 function getSavedTheme() {
@@ -7,7 +7,7 @@ function getSavedTheme() {
     if (saved === 'light' || saved === 'dark') {
       return saved
     }
-  } catch (e) {
+  } catch {
     // localStorage unavailable; fall through to default
   }
   return 'light'
@@ -27,7 +27,7 @@ export function useTheme() {
     setThemeState(name)
     try {
       localStorage.setItem('theme', name)
-    } catch (e) {
+    } catch {
       // localStorage unavailable; theme still applies in memory
     }
   }
