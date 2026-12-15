@@ -14,6 +14,8 @@ export default {
           700: "rgb(var(--wave-700) / <alpha-value>)",
           800: "rgb(var(--wave-800) / <alpha-value>)",
           900: "rgb(var(--wave-900) / <alpha-value>)",
+          tag: "rgb(var(--wave-tag) / <alpha-value>)",
+          error: "rgb(var(--wave-error) / <alpha-value>)",
         },
       },
       fontFamily: {

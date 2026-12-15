@@ -1,6 +1,7 @@
 ﻿import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useSelector } from 'react-redux'
+import ThemeToggle from '../ui/ThemeToggle.jsx'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -54,13 +55,16 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop links: hidden below md */}
-        <ul className="hidden items-center gap-6 md:flex">
+        <ul className="hidden items-center gap-4 md:flex">
           {links.map((l) => (
             <li key={l.to}>
               <NavLink to={l.to} end className={linkClass}>{l.label}</NavLink>
             </li>
           ))}
           <li>{accountLink}</li>
+          <li>
+            <ThemeToggle />
+          </li>
         </ul>
 
         {/* Mobile toggle: hidden at md and above */}
@@ -89,6 +93,11 @@ export default function Navbar() {
           ))}
           <li>
             <div className="block px-6 py-3 hover:bg-wave-800">{accountLink}</div>
+          </li>
+          <li>
+            <div className="block px-6 py-3 hover:bg-wave-800">
+              <ThemeToggle />
+            </div>
           </li>
         </ul>
       )}

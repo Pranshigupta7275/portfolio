@@ -6,7 +6,7 @@ export default function FormField({ label, error, children }) {
       <span className="block text-wave-100 mb-1">{label}</span>
       {children}
       {error ? (
-        <span role="alert" className="block text-[rgb(var(--error))] text-sm mt-1">
+        <span role="alert" className="block text-[rgb(var(--wave-error))] text-sm mt-1">
           {error}
         </span>
       ) : null}
