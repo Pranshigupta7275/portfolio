@@ -13,13 +13,16 @@ function toResponse(project: ProjectDocument): Record<string, unknown> {
 
 export async function listProjects(_req: Request, res: Response): Promise<void> {
   const projects = await Project.find()
+    .select("-__v")
     .sort({ order: 1, createdAt: -1 })
     .lean<IProject[]>();
   res.json({ success: true, data: projects });
 }
 
 export async function getProjectBySlug(req: Request<{ slug: string }>, res: Response): Promise<void> {
-  const project = await Project.findOne({ slug: req.params.slug }).lean<IProject>();
+  const project = await Project.findOne({ slug: req.params.slug })
+    .select("-__v")
+    .lean<IProject>();
   if (!project) {
     throw new ApiError(404, "Project not found");
   }
