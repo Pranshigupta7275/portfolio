@@ -25,7 +25,7 @@ export async function updateProfile(
 ): Promise<void> {
   const profile = await Profile.findOneAndUpdate({}, req.body, {
     upsert: true,
-    new: true,
+    returnDocument: 'after',
     runValidators: true,
   });
   if (!profile) {
